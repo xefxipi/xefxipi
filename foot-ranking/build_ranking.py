@@ -18,6 +18,18 @@ def seg_cmd(src, rank, name, dur, out):
           f"drawtext=fontfile={FONT}:text='{name}':fontsize=64:fontcolor=white:x=330:y=105:borderw=5:bordercolor=black")
     return ["ffmpeg","-y","-i",str(src),"-t",str(dur),"-an","-vf",vf,"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p",str(out)]
 
+STATS = {5: "LE MAGICIEN", 4: "767 MATCHS", 3: "BALLON DOR 2005", 2: "LA REVOLUTION", 1: "672 BUTS"}
+COLORS = {5: "#0b2a6f", 4: "#7a0f2e", 3: "#0b2a6f", 2: "#7a0f2e", 1: "#a8851a"}
+
+def fallback_seg(rank, name, dur, out):
+    """Segment 100% graphique (aucun clip fourni) : fond anime + rang + nom + stat cle."""
+    big = f"drawtext=fontfile={FONT}:text='#{rank}':fontsize=520:fontcolor=white@0.18:x=(w-text_w)/2:y=300+20*sin(t*2)"
+    nm = f"drawtext=fontfile={FONT}:text='{name}':fontsize=96:fontcolor=white:x=(w-text_w)/2:y=860:borderw=6:bordercolor=black"
+    st = f"drawtext=fontfile={FONT}:text='{STATS[rank]}':fontsize=70:fontcolor=#FFD400:x=(w-text_w)/2:y=1010:borderw=5:bordercolor=black:alpha='min(1,t*2)'"
+    bar = f"drawbox=x=0:y=1800:w='{W}*t/{dur}':h=24:color=#FFD400:t=fill"
+    vf = ",".join([big, nm, st, bar])
+    return ["ffmpeg","-y","-f","lavfi","-i",f"color=c={COLORS[rank]}:s={W}x{H}:d={dur}:r=30","-vf",vf,"-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p",str(out)]
+
 def card(text, dur, out):
     vf = f"drawtext=fontfile={FONT}:text='{text}':fontsize=90:fontcolor=white:x=(w-text_w)/2:y=(h-text_h)/2:borderw=6:bordercolor=black"
     return ["ffmpeg","-y","-f","lavfi","-i",f"color=c=#0a1a4a:s={W}x{H}:d={dur}:r=30","-vf",vf,"-c:v","libx264","-pix_fmt","yuv420p",str(out)]
@@ -28,7 +40,8 @@ def main():
     parts = []
     subprocess.run(card("TOP 5 BARCA", INTRO, tmp/"intro.mp4"), check=True); parts.append(tmp/"intro.mp4")
     for rank, name, dur in SEGMENTS:
-        o = tmp/f"s{rank}.mp4"; subprocess.run(seg_cmd(f"clips/rank{rank}.mp4", rank, name, dur, o), check=True); parts.append(o)
+        o = tmp/f"s{rank}.mp4"; src = pathlib.Path(f"clips/rank{rank}.mp4")
+        subprocess.run(seg_cmd(src, rank, name, dur, o) if src.exists() else fallback_seg(rank, name, dur, o), check=True); parts.append(o)
     subprocess.run(card("TON NUMERO 1 ?", OUTRO, tmp/"outro.mp4"), check=True); parts.append(tmp/"outro.mp4")
     lst = tmp/"list.txt"; lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(lst),"-c","copy",str(tmp/"video.mp4")], check=True)
