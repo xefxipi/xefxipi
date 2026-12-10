@@ -2,12 +2,12 @@
 """Assemble un classement foot vertical 1080x1920 (format "Top 5 + voix off").
 Usage: python3 build_ranking.py --voice out/voiceover.mp3 [--music music.mp3]
 Place un clip par rang dans clips/ : rank5.mp4 ... rank1.mp4 (clips dont tu as les droits).
-Durées par défaut calées sur voiceover.txt (~79 s) ; ajuste SEGMENTS après mesure de la voix."""
+Durées par défaut calées sur voiceover.txt (~49 s) ; ajuste SEGMENTS après mesure de la voix."""
 import argparse, subprocess, pathlib
 
 # (rang, nom, durée en s) : intro 6s, 5 segments, outro 7s => ~79s
-SEGMENTS = [(5, "ANDRES INIESTA", 12), (4, "XAVI", 11), (3, "RONALDINHO", 12), (2, "JOHAN CRUYFF", 12), (1, "LIONEL MESSI", 12)]
-INTRO, OUTRO = 6, 7
+SEGMENTS = [(5, "ANDRES INIESTA", 7), (4, "XAVI", 7), (3, "RONALDINHO", 8), (2, "JOHAN CRUYFF", 8), (1, "LIONEL MESSI", 9)]
+INTRO, OUTRO = 5, 5
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 W, H = 1080, 1920
 
