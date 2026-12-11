@@ -5,7 +5,7 @@ Prerequis : ffmpeg (libass), Pillow. Voix : cle fish.audio injectee (header Auth
 import json, pathlib, re, subprocess, urllib.request, urllib.error, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, GAP = 1080, 1920, 0.45
+W, H, GAP = 1080, 1920, 0.10
 VOICE = "d704cf8f1216490cbfbed89955f0e938"
 MODEL = os.environ.get("FISH_MODEL", "s2.1-pro-free")   # "s1" si credits API
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -18,7 +18,7 @@ def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_
 def tts(text, out):
     if out.exists(): return
     req = urllib.request.Request("https://api.fish.audio/v1/tts", data=json.dumps(
-        {"text": text, "reference_id": VOICE, "format": "mp3", "prosody": {"speed": 0.95}}).encode(),
+        {"text": text, "reference_id": VOICE, "format": "mp3", "prosody": {"speed": 1.05}}).encode(),
         headers={"Authorization": "Bearer x", "Content-Type": "application/json", "model": MODEL})
     out.write_bytes(urllib.request.urlopen(req).read())
 
@@ -54,7 +54,7 @@ def main():
     run(["ffmpeg","-y","-f","lavfi","-i","anullsrc=r=44100:cl=mono","-t",str(GAP),str(OUT/"gap.wav")])
     for i, line in enumerate(lines):
         mp3 = OUT/"vo"/f"{i:02d}.mp3"; tts(line, mp3)
-        wav = OUT/"vo"/f"{i:02d}.wav"; run(["ffmpeg","-y","-i",str(mp3),"-ar","44100","-ac","1",str(wav)])
+        wav = OUT/"vo"/f"{i:02d}.wav"; run(["ffmpeg","-y","-i",str(mp3),"-af","silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse","-ar","44100","-ac","1",str(wav)])
         d = dur(wav); seg = d + GAP; wavs += [wav, OUT/"gap.wav"]
         words = line.replace(":", "").split(); weights = [len(w)+1 for w in words]; tot = sum(weights); a = t0 + 0.05
         for w, wt in zip(words, weights):
