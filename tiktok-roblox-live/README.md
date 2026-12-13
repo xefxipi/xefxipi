@@ -16,11 +16,20 @@ Test : `curl -H "x-api-key: TON_SECRET" https://ton-relais/events`
 
 ## 2. Roblox Studio
 1. Game Settings > Security > **Allow HTTP Requests** = ON.
-2. ServerStorage : un `BindableEvent` nommé `LiveEvents`.
-3. ReplicatedStorage : un `RemoteEvent` nommé `LiveUI`.
-4. ServerScriptService : `LiveBridge.server.lua` (mets URL + clé) et `CustomsGame.server.lua`.
-5. StarterPlayerScripts : `LiveClient.client.lua`, puis construis l'UI et le décor (douane, barrière, PNJ).
-6. Publie le jeu et lance un serveur dont tu es le propriétaire : seul le créateur peut décider (touches Y/N).
+2. ServerScriptService : `Setup.server.lua` (crée les objets `LiveEvents` / `LiveUI` / `Decide`
+   et construit tout le décor : guérite DOUANE, barrière, rue, bâtiments),
+   `LiveBridge.server.lua` (mets URL + clé, **sans commiter la clé**) et `CustomsGame.server.lua`.
+3. StarterPlayerScripts : `LiveClient.client.lua` (interface verticale complète,
+   construite par code : carte laissez-passer, tampon animé, compteurs, top donateurs).
+4. Nom de la ville : constante `NOM_VILLE` en haut de `Setup.server.lua` et de `LiveClient.client.lua`.
+5. Publie le jeu et lance un serveur dont tu es le propriétaire : seul le créateur peut décider
+   (touches Y/N ou boutons ACCEPTER / REFUSER à l'écran).
+
+Notes :
+- L'avatar TikTok ne peut pas s'afficher dans Roblox (images externes interdites) :
+  la carte montre un carré avec l'initiale du pseudo.
+- Les textes du chat passent par `TextService:FilterStringAsync` avant affichage,
+  les liens sont retirés, la file est limitée à 200 visiteurs.
 
 ## 3. Diffusion (voir obs/OBS.md)
 
