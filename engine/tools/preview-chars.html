@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cast preview</title>
+<style>html,body{margin:0;background:#1b1f33}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/addons/"}}</script>
+</head><body>
+<script type="module">
+// Quick visual check of the avatar engine (char.js): every hair style + a few expressions.
+// Serve the project root over HTTP (e.g. `npx serve .`) and open /tools/preview-chars.html
+import * as THREE from "three";
+import { makeChar } from "../assets/char.js";
+import { idle } from "../assets/sb.js";
+const W = 1600, H = 700;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color("#cfe6ff");
+s.add(new THREE.HemisphereLight("#ffffff", "#9fb6d9", 1.1));
+const key = new THREE.DirectionalLight("#fff4e0", 2.2); key.position.set(4, 10, 8); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -14, right: 14, top: 8, bottom: -8 }); s.add(key);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 20), new THREE.MeshStandardMaterial({ color: "#e9d9b6", roughness: 0.8 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.01; floor.receiveShadow = true; s.add(floor);
+const cast = [
+  { hair: "long", hairColor: "#5a3a22", shirtColor: "#d94f70", eyes: { eyes: "happy", mouth: "smile", blush: true, lashes: true } },
+  { hair: "pigtails", hairColor: "#f3c623", shirtColor: "#2f6fe0", scale: 0.78, eyes: { eyes: "wide", mouth: "open" } },
+  { hair: "bun", hairColor: "#2b2118", shirtColor: "#7a4d9e", eyes: { eyes: "sad", mouth: "frown", tears: 0.7 } },
+  { hair: "spiky", hairColor: "#222", shirtColor: "#2fb36d", scale: 0.8, eyes: { eyes: "sparkle", mouth: "grin" } },
+  { hair: "short", hairColor: "#6b3f1d", shirtColor: "#e0903a", glasses: true, eyes: { eyes: "open", mouth: "smirk", brows: "up" } },
+  { hair: "curly", hairColor: "#3b2414", shirtColor: "#4a7bd8", eyes: { eyes: "closed", mouth: "laugh" } },
+  { hair: "slick", hairColor: "#1a1a1a", shirtColor: "#555", pants: "#2c3e63", eyes: { eyes: "squint", mouth: "flat", brows: "angry" } },
+];
+cast.forEach((c, i) => {
+  const ch = makeChar({ ...c, skin: i % 3 === 1 ? "#d9a066" : "#f1c9a0", seed: i + 1 });
+  ch.face(c.eyes); idle(ch, 0.3);
+  ch.root.position.set((i - 3) * 3.4, 0, 0); ch.root.scale.setScalar(c.scale || 1); s.add(ch.root);
+});
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100); cam.position.set(0, 4.2, 22); cam.lookAt(0, 3.3, 0);
+r.render(s, cam); window.__done = true;
+</script></body></html>

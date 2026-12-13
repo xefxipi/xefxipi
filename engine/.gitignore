@@ -1,0 +1,13 @@
+# générés / lourds : voir tools/setup.sh
+assets/vendor/
+assets/fonts/
+assets/models/
+assets/audio/
+vo/
+renders/
+snaps/
+index.html
+cover/frame/
+cover/*/assets/
+node_modules/
+tools/timing.json
