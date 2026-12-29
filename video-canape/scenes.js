@@ -145,13 +145,14 @@ const scenes = [
   },
   (p) => {   // 6. appel à l'action
     const k = ease(p * 3);
-    sofa(W / 2, 700, .95 * k + .05, '#e8ddc9');
-    for (let i = 0; i < 9; i++) text('✦', 130 + rnd(i) * 820, 380 + rnd(i + 4) * 540, 40 + 45 * Math.abs(Math.sin(p * 7 + i)), '#fde68a');
-    text('Nettoyage Canapé', W / 2, 1120, 92, '#fff', 800, k);
-    text('DAKAR', W / 2, 1250, 130, '#38bdf8', 900, k);
-    text('Votre canapé comme neuf, à domicile', W / 2, 1350, 42, '#cbd5e1', 600, k);
-    pill('Réservez en ligne  →', W / 2, 1500, p * 4 - .6, '#16a34a', 52);
-    text('nettoyagecanapedakar.com', W / 2, 1650, 52, '#fff', 800, p * 4 - 1);
+    sofa(W / 2, 580, .95 * k + .05, '#e8ddc9');
+    for (let i = 0; i < 9; i++) text('✦', 130 + rnd(i) * 820, 260 + rnd(i + 4) * 540, 40 + 45 * Math.abs(Math.sin(p * 7 + i)), '#fde68a');
+    text('Nettoyage Canapé', W / 2, 960, 92, '#fff', 800, k);
+    text('DAKAR', W / 2, 1090, 130, '#38bdf8', 900, k);
+    text('Votre canapé comme neuf, à domicile', W / 2, 1185, 42, '#cbd5e1', 600, k);
+    pill('Réservez en ligne  →', W / 2, 1320, p * 4 - .6, '#16a34a', 52);
+    text('nettoyagecanapedakar.com', W / 2, 1460, 52, '#fff', 800, p * 4 - 1);
+    text('ou au 78 221 53 22', W / 2, 1560, 64, '#fde047', 800, p * 4 - 1.4);
   },
 ];
 
