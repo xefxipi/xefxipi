@@ -141,7 +141,7 @@ const scenes = [
       } else if (step === 0) circle(x - 50 + rnd(i + 1) * 100, lerp(930, 580, k), 8, '#9ca3af');
       else drop(x - 60 + rnd(i + 1) * 120, lerp(1055, 1110, k), 11, '#a78bfa');
     }
-    if (step === 2) pill('Eau et résidus aspirés', W / 2, 1600, (p - .6) * 7, '#8a5a24');
+    if (step === 2) pill('Eau et résidus aspirés', W / 2, 1480, (p - .6) * 7, '#8a5a24');
   },
   (p) => {   // 6. appel à l'action
     const k = ease(p * 3);
@@ -164,8 +164,8 @@ function caption(s, p) {
   for (const x of groups) { acc += x.length + 1; if (p * total < acc) { g = x; break; } }
   c.font = '800 46px Poppins, sans-serif';
   const w = c.measureText(g).width + 60;
-  box(W / 2 - w / 2, 1720, w, 90, 24, 'rgba(0,0,0,.65)');
-  text(g, W / 2, 1782, 46, '#fde047');
+  box(W / 2 - w / 2, 1540, w, 90, 24, 'rgba(0,0,0,.65)');
+  text(g, W / 2, 1602, 46, '#fde047');
 }
 
 window.draw = (i, p, spoken, progress) => {
